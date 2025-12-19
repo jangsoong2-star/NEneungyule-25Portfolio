@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NE Neungyul Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        /* Global Styles (index.css) */
+        :root {
+            --color-black: #111111;
+            --color-dark-gray: #333333;
+            --color-light-gray: #f4f4f4;
+            --color-white: #ffffff;
+            --color-red: #E63329;
+            --font-main: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --spacing-container: 1200px;
+            --header-height: 280px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--color-white);
+            color: var(--color-black);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: var(--spacing-container);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            padding: 80px 0;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-family: inherit;
+        }
+
+        @media (max-width: 768px) {
+            :root {
+                --header-height: 80px;
+            }
+
+            .section {
+                padding: 60px 0;
+            }
+        }
+
+        /* Header Styles */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--header-height);
+            z-index: 1000;
+            background-color: var(--color-white);
+            transition: background-color 0.3s ease, box-shadow 0.3s ease, height 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .header.scrolled {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .logo img {
+            height: 257px !important;
+            max-width: none;
+            width: auto;
+            display: block;
+            transition: height 0.3s ease;
+        }
+
+        .nav ul {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav a {
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--color-black);
+            position: relative;
+            transition: color 0.2s;
+        }
+
+        .nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--color-red);
+            transition: width 0.3s ease;
+        }
+
+        .nav a:hover {
+            color: var(--color-red);
+        }
+
+        .nav a:hover::after {
+            width: 100%;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                height: auto;
+                min-height: 140px;
+                padding: 15px 0;
+                flex-direction: column;
+                justify-content: center;
+            }
+
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav {
+                display: block;
+                width: 100%;
+            }
+
+            .nav ul {
+                justify-content: center;
+                gap: 20px;
+                flex-wrap: wrap;
+            }
+
+            .nav a {
+                font-size: 14px;
+            }
+        }
+
+        /* Hero Styles */
+        .hero {
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background-color: var(--color-white);
+            padding-top: var(--header-height);
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            filter: grayscale(100%);
+            z-index: 0;
+            pointer-events: none;
+            transition: opacity 0.1s linear;
+            background-image: url('assets/hero-bg.jpg');
+        }
+
+        .hero-container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content {
+            max-width: 700px;
+        }
+
+        .hero-eyebrow {
+            display: inline-block;
+            font-size: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+            color: var(--color-red);
+            margin-bottom: 2rem;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            letter-spacing: -0.02em;
+            margin-bottom: 1.5rem;
+            color: var(--color-black);
+        }
+
+        .hero-title .highlight {
+            color: var(--color-red);
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero-description {
+            font-size: 1.25rem;
+            color: var(--color-dark-gray);
+            margin-bottom: 3rem;
+            max-width: 500px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-description {
+                font-size: 1rem;
+            }
+        }
+
+        /* About Styles */
+        .about-section {
+            background-color: var(--color-white);
+            padding: 100px 0;
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .about-header {
+            margin-bottom: 50px;
+            text-align: left;
+            border-bottom: 2px solid var(--color-black);
+            padding-bottom: 30px;
+        }
+
+        .about-eyebrow {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--color-red);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .about-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            line-height: 1.3;
+            color: var(--color-black);
+            margin: 0;
+        }
+
+        .about-title .highlight {
+            color: var(--color-red);
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--color-dark-gray);
+            margin-bottom: 24px;
+            word-break: keep-all;
+        }
+
+        .about-text .closing {
+            font-weight: 500;
+            color: var(--color-black);
+            margin-top: 40px;
+        }
+
+        .signature {
+            margin-top: 50px;
+            text-align: right;
+        }
+
+        .ceo-name {
+            font-size: 1.2rem;
+            color: var(--color-black);
+        }
+
+        .ceo-name strong {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-left: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .about-section {
+                padding: 60px 0;
+            }
+
+            .about-title {
+                font-size: 1.8rem;
+            }
+
+            .about-text p {
+                font-size: 1rem;
+            }
+        }
+
+        /* Departments Styles */
+        .departments-section {
+            background-color: var(--color-white);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            color: var(--color-dark-gray);
+            font-size: 1.1rem;
+        }
+
+        .departments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .dept-card {
+            background-color: var(--color-white);
+            border: 1px solid #eee;
+            padding: 40px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .dept-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background-color: var(--color-black);
+            transition: background-color 0.3s ease;
+        }
+
+        .dept-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            border-color: transparent;
+        }
+
+        .dept-card:hover::before {
+            background-color: var(--color-red);
+        }
+
+        .dept-number {
+            font-size: 14px;
+            font-weight: 700;
+            color: #ccc;
+            margin-bottom: 20px;
+        }
+
+        .dept-title-kor {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .dept-title-eng {
+            font-size: 1rem;
+            color: var(--color-red);
+            font-weight: 500;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .dept-desc {
+            color: var(--color-dark-gray);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            flex-grow: 1;
+        }
+
+        .dept-contact {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            font-size: 0.85rem;
+            color: var(--color-dark-gray);
+        }
+
+        .dept-contact p {
+            margin-bottom: 5px;
+        }
+
+        .dept-contact p:last-child {
+            margin-bottom: 0;
+        }
+
+        .dept-contact strong {
+            color: var(--color-black);
+            font-weight: 600;
+            margin-right: 5px;
+        }
+
+        .dept-link {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--color-black);
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            align-self: flex-start;
+        }
+
+        .dept-card:hover .dept-link {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* History Styles */
+        .history-section {
+            background-color: var(--color-light-gray);
+        }
+
+        .history-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .timeline {
+            max-width: 800px;
+            width: 100%;
+            position: relative;
+            border-left: 2px solid #ddd;
+            padding-left: 40px;
+            margin-top: 40px;
+        }
+
+        .timeline-item {
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -49px;
+            top: 5px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-color: var(--color-red);
+            border: 4px solid var(--color-white);
+            box-shadow: 0 0 0 1px #ddd;
+        }
+
+        .timeline-year {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--color-red);
+            margin-bottom: 5px;
+        }
+
+        .timeline-title {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .timeline-desc {
+            color: var(--color-dark-gray);
+        }
+
+        /* Footer Styles */
+        .footer {
+            background-color: var(--color-black);
+            color: var(--color-white);
+            padding: 80px 0 40px;
+            font-size: 0.9rem;
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .footer-logo img {
+            height: 76px;
+            opacity: 0.6;
+        }
+
+        .link-group h4 {
+            color: var(--color-red);
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .link-group ul li {
+            margin-bottom: 10px;
+            color: #ccc;
+        }
+
+        .link-group a {
+            color: var(--color-white);
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        .link-group a:hover {
+            color: var(--color-red);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #333;
+            padding-top: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .corporate-info p {
+            color: #888;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+        }
+
+        .corporate-info .copyright {
+            margin-top: 20px;
+            color: #555;
+            font-size: 0.8rem;
+        }
+
+        .family-site {
+            position: relative;
+            z-index: 10;
+        }
+
+        .family-site-btn {
+            background: transparent;
+            border: 1px solid #555;
+            color: #ccc;
+            padding: 10px 20px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            min-width: 150px;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+        }
+
+        .family-site-btn:hover {
+            border-color: var(--color-white);
+            color: var(--color-white);
+        }
+
+        .family-site-list {
+            position: absolute;
+            bottom: 100%;
+            left: 0;
+            width: 100%;
+            background-color: #222;
+            border: 1px solid #555;
+            border-bottom: none;
+            list-style: none;
+            display: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .family-site:hover .family-site-list {
+            display: block;
+        }
+
+        .family-site-list li {
+            border-bottom: 1px solid #555;
+        }
+
+        .family-site-list li a {
+            display: block;
+            padding: 12px 20px;
+            color: #ccc;
+            text-decoration: none;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .family-site-list li a:hover {
+            background-color: var(--color-red);
+            color: var(--color-white);
+        }
+
+        @media (max-width: 768px) {
+            .footer-top {
+                flex-direction: column;
+            }
+
+            .footer-logo img {
+                height: 60px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 30px;
+            }
+
+            .family-site,
+            .family-site-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-container">
+            <div class="logo">
+                <img src="assets/header_logo.png" alt="NE Neungyul">
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#departments">Departments</a></li>
+                    <li><a href="#history">History</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-bg" id="hero-bg"></div>
+        <div class="container hero-container">
+            <div class="hero-content">
+                <span class="hero-eyebrow">NE Neungyule Portfolio</span>
+                <h1 class="hero-title">
+                    Leading the Future <br />
+                    of <span class="highlight">Education Content</span>
+                </h1>
+                <p class="hero-description">
+                    Innovation and professionalism in English education, marketing, and design.
+                    Discover our dedicated departments driving excellence.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <main>
+        <!-- About -->
+        <section id="about" class="section about-section">
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-header">
+                        <span className="about-eyebrow">ABOUT US</span>
+                        <h2 class="about-title">
+                            건강한 배움의 가치,<br />
+                            <span class="highlight">NE능률</span>이 함께합니다.
+                        </h2>
+                    </div>
+
+                    <div class="about-text">
+                        <p>
+                            NE능률이 영어교육을 넘어서는 종합교육서비스기업으로 도약합니다.
+                            1980년 창립 이래 ‘리딩튜터’, ‘능률보카’, ‘토마토 토익’ 등 베스트셀러 교재와
+                            탁월한 품질의 교과서로 고객들의 신뢰를 쌓아온 NE능률은
+                            끊임없는 연구와 혁신을 거듭하며 수학 참고서, 영∙유아 교육, 학원 프랜차이즈, 법인교육 등
+                            다양한 분야에서 사업을 펼치고 있습니다.
+                        </p>
+                        <p>
+                            앞으로 NE능률은 지난 40여 년간 축적해온 교육 노하우를 토대로
+                            콘텐츠와 에듀테크 중심의 교육 플랫폼 선도 기업으로 도약하고자 합니다.
+                            유아부터 성인에 이르는 모든 고객에게 ‘건강한 배움의 경험’을 제공하고,
+                            변함없이 탁월한 품질의 교육서비스를 선보여
+                            모든 고객의 삶에 더 큰 가치를 더할 수 있도록 최선을 다하겠습니다.
+                        </p>
+                        <p>
+                            NE능률이 생각하는 ‘건강한 배움’은
+                            새로운 지식을 익히는 배움의 즐거움을 느낄 수 있는 교육,
+                            다양한 경험으로 시야를 넓히고 목표 달성에 필요한 역량을 계발하는 교육,
+                            기본기와 성적을 동시에 향상하는 균형 잡힌 학습으로 잠재력을 극대화하는 교육입니다.
+                        </p>
+                        <p class="closing">
+                            더 건강한 배움의 가치를 만들기 위해 끊임없이 혁신하고 도전하는
+                            NE능률을 지켜봐 주시기 바랍니다.
+                            <br /><br />
+                            감사합니다.
+                        </p>
+
+                        <div class="signature">
+                            <p class="ceo-name">㈜NE능률 대표이사 <strong>이정진</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Departments -->
+        <section id="departments" class="section departments-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Our Departments</h2>
+                    <p class="section-subtitle">Specialized teams driving excellence in education.</p>
+                </div>
+
+                <div class="departments-grid">
+                    <!-- Dept 1 -->
+                    <div class="dept-card">
+                        <div class="dept-number">01</div>
+                        <h3 class="dept-title-kor">영어창의개발실</h3>
+                        <h4 class="dept-title-eng">English Creative Dev.</h4>
+                        <p class="dept-desc">Developing innovative English learning materials that inspire creativity
+                            and critical thinking.</p>
+                        <div class="dept-contact">
+                            <p><strong>Leader:</strong> Sarah Kim</p>
+                            <p><strong>Email:</strong> creative@neungyul.com</p>
+                            <p><strong>Tel:</strong> 02-1234-5678</p>
+                        </div>
+                        <div class="dept-link">View Portfolio &rarr;</div>
+                    </div>
+                    <!-- Dept 2 -->
+                    <div class="dept-card">
+                        <div class="dept-number">02</div>
+                        <h3 class="dept-title-kor">영어혁신개발실</h3>
+                        <h4 class="dept-title-eng">English Innovation Dev.</h4>
+                        <p class="dept-desc">Pioneering new standards in English education through technology and
+                            advanced pedagogy.</p>
+                        <div class="dept-contact">
+                            <p><strong>Leader:</strong> Michael Lee</p>
+                            <p><strong>Email:</strong> innovate@neungyul.com</p>
+                            <p><strong>Tel:</strong> 02-1234-5679</p>
+                        </div>
+                        <div class="dept-link">View Portfolio &rarr;</div>
+                    </div>
+                    <!-- Dept 3 -->
+                    <div class="dept-card">
+                        <div class="dept-number">03</div>
+                        <h3 class="dept-title-kor">교육마케팅전략실</h3>
+                        <h4 class="dept-title-eng">Edu. Marketing Strategy</h4>
+                        <p class="dept-desc">Creating strategic marketing initiatives to deliver health learning
+                            experiences to all segments.</p>
+                        <div class="dept-contact">
+                            <p><strong>Leader:</strong> Jessica Park</p>
+                            <p><strong>Email:</strong> market@neungyul.com</p>
+                            <p><strong>Tel:</strong> 02-1234-5680</p>
+                        </div>
+                        <div class="dept-link">View Portfolio &rarr;</div>
+                    </div>
+                    <!-- Dept 4 -->
+                    <div class="dept-card">
+                        <div class="dept-number">04</div>
+                        <h3 class="dept-title-kor">디자인실</h3>
+                        <h4 class="dept-title-eng">Design Division</h4>
+                        <p class="dept-desc">Crafting visual identities and UI/UX that embody the premium quality of NE
+                            Neungyule.</p>
+                        <div class="dept-contact">
+                            <p><strong>Leader:</strong> David Choi</p>
+                            <p><strong>Email:</strong> brand@neungyul.com</p>
+                            <p><strong>Tel:</strong> 02-1234-5681</p>
+                        </div>
+                        <div class="dept-link">View Portfolio &rarr;</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- History -->
+        <section id="history" class="section history-section">
+            <div class="container">
+                <div class="history-wrapper">
+                    <div class="history-header">
+                        <h2 class="section-title">Our History</h2>
+                        <p class="section-subtitle">Decades of excellence in education.</p>
+                    </div>
+
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-year">2024</div>
+                            <div class="timeline-content">
+                                <h3 class="timeline-title">Global Expansion</h3>
+                                <p class="timeline-desc">Launched new digital learning platforms in SE Asia.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-year">2023</div>
+                            <div class="timeline-content">
+                                <h3 class="timeline-title">AI Integration</h3>
+                                <p class="timeline-desc">Implemented AI tutoring across all major product lines.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-year">2020</div>
+                            <div class="timeline-content">
+                                <h3 class="timeline-title">Digital Transformation</h3>
+                                <p class="timeline-desc">Shifted focus to comprehensive online education services.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-year">1980</div>
+                            <div class="timeline-content">
+                                <h3 class="timeline-title">Foundation</h3>
+                                <p class="timeline-desc">Established as a leader in English education publishing.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact" class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-logo">
+                    <img src="assets/logo.png" alt="NE Neungyul" style="filter: brightness(0) invert(1);">
+                </div>
+                <div class="footer-links">
+                    <div class="link-group">
+                        <h4>Contact Dept Leaders</h4>
+                        <ul>
+                            <li>English Creative: <a href="mailto:creative@neungyul.com">creative@neungyul.com</a> |
+                                Ext. 101</li>
+                            <li>English Innovation: <a href="mailto:innovate@neungyul.com">innovate@neungyul.com</a> |
+                                Ext. 102</li>
+                            <li>Marketing Strategy: <a href="mailto:market@neungyul.com">market@neungyul.com</a> | Ext.
+                                201</li>
+                            <li>Design Division: <a href="mailto:brand@neungyul.com">brand@neungyul.com</a> | Ext. 301
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="corporate-info">
+                    <p>NE Neungyul, Inc.</p>
+                    <p>CEO: John Doe | Business Reg. No: 123-45-67890</p>
+                    <p>Address: 123 Education-ro, Mapo-gu, Seoul, Korea</p>
+                    <p class="copyright">&copy; 2024 NE Neungyul. All Rights Reserved.</p>
+                </div>
+                <div class="family-site">
+                    <button class="family-site-btn">Family Site <span class="arrow">▲</span></button>
+                    <ul class="family-site-list">
+                        <li><a href="https://www.neungyule.com/pages/ko/" target="_blank"
+                                rel="noopener noreferrer">NE능률</a></li>
+                        <li><a href="https://www.nebooks.co.kr/pages/default.asp" target="_blank"
+                                rel="noopener noreferrer">NE Books</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Header Scroll Effect
+        const header = document.querySelector('.header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Hero Background Scroll Fade
+        const heroBg = document.getElementById('hero-bg');
+        window.addEventListener('scroll', () => {
+            const scrollPos = window.scrollY;
+            const maxScroll = 600;
+            const initialOpacity = 0.2;
+            const newOpacity = Math.max(0, initialOpacity - (scrollPos / maxScroll) * initialOpacity);
+            if (heroBg) {
+                heroBg.style.opacity = newOpacity;
+            }
+        });
+
+        // Smooth Scrolling for Anchors
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId && targetId !== '#') {
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        const headerHeight = document.querySelector('header').offsetHeight;
+                        const targetPosition = targetElement.getBoundingClientRect().top + window.scrollY - headerHeight;
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
